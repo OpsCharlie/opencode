@@ -30,6 +30,20 @@ Last synced: 2026-08-24
 
 ## Agent quick model map
 
+Machine-readable selection map for the `/model` command: the first pick is the `primary`, the rest
+are `fallback` options.
+
+```yaml
+profile: claude
+categories:
+  general:    { primary: "Claude Sonnet 5",      fallback: ["Claude Haiku 4.5"] }
+  fast:       { primary: "Claude Haiku 4.5",     fallback: ["Claude Sonnet 5"] }
+  reasoning:  { primary: "Claude Opus 5",        fallback: ["Claude Opus 4.8"] }
+  multimodal: { primary: "Claude Sonnet 5",      fallback: ["Claude Haiku 4.5"] } # all current models accept images
+  agentic:    { primary: "Claude Fable 5",       fallback: ["Claude Opus 5"] }
+  latency:    { primary: "Claude Opus 5 (fast)", fallback: ["Claude Sonnet 5"] }
+```
+
 Capability-first primary picks, with a lower-cost fallback:
 
 - **General-purpose coding and writing**: `Claude Sonnet 5` (primary), `Claude Haiku 4.5` (fallback).
@@ -157,6 +171,7 @@ Update README_anthropic_models.md using ONLY models that appear in the
 Preserve the top-level structure (Overview, Naming notes, Agent quick model map, Models table,
 Quick recommendations, Examples, Availability & billing, Updater prompt).
 Mark deprecated models with the retirement date, and note dated IDs that are snapshots of an alias.
+Keep the `Agent quick model map` YAML selection block in sync with the prose picks.
 
 After updating the README, regenerate models.claude.json from the available model list:
 - Use the exact provider IDs from `opencode models | grep anthropic`

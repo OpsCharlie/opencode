@@ -19,6 +19,20 @@ Last synced: 2026-09-24
 
 ## Agent quick model map
 
+Machine-readable selection map for the `/model` command: the first pick is the `primary`, the rest
+are `fallback` options.
+
+```yaml
+profile: copilot
+categories:
+  general:     { primary: "Claude Sonnet 5",  fallback: ["GPT-5 mini"] }
+  fast:        { primary: "GPT-5.6 Luna",     fallback: ["Claude Haiku 4.5"] }
+  reasoning:   { primary: "Claude Opus 5",    fallback: ["Claude Opus 5.5"] }
+  multimodal:  { primary: "GPT-5 mini" }
+  agentic:     { primary: "Claude Sonnet 5",  fallback: ["GPT-6 Astra", "GPT-5.3-Codex"] }
+  alternative: { primary: "Grok 4.5",         fallback: ["Grok 4.6"] }
+```
+
 Capability-first primary picks, with a lower-cost fallback:
 
 - **General-purpose coding and writing**: `Claude Sonnet 5` (primary), `GPT-5 mini` (fast/low-cost fallback).
@@ -113,6 +127,7 @@ Parse the pages for:
 Update README_copilot_models.md using ONLY models that appear in the `opencode models github-copilot --verbose` output.
 Preserve the top-level structure (Overview, Agent quick model map, Models table, Quick recommendations, Examples, Availability & billing, Updater prompt).
 Mark retiring models with the retirement date, and update examples if new capabilities are advertised.
+Keep the `Agent quick model map` YAML selection block in sync with the prose picks.
 
 After updating the README, regenerate models.copilot.json from the available model list:
 - Use the exact provider IDs from `opencode models github-copilot --verbose` (e.g. `github-copilot/claude-sonnet-5`).

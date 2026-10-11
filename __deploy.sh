@@ -44,10 +44,26 @@ SKILLS_DIR="$CONFIG_DIR/skills"
 [[ -d "$AGENTS_DIR" ]] || mkdir -p "$AGENTS_DIR"
 [[ -d "$SKILLS_DIR" ]] || mkdir -p "$SKILLS_DIR"
 
-for f in tui.json AGENTS.md README_copilot_models.md README_anthropic_models.md; do
+for f in tui.json AGENTS.md; do
   [[ -f "$CONFIG_DIR/$f" ]] && cp "$CONFIG_DIR/$f" "$CONFIG_DIR/$f.bak"
   cp "$DIR/$f" "$CONFIG_DIR/$f"
 done
+
+# Install the README for the active profile as a single canonical file the
+# /model command can always reference, so only the active profile's models are present.
+case "$PROFILE" in
+home) PROFILE_README="README_opencode_models.md" ;;
+copilot) PROFILE_README="README_copilot_models.md" ;;
+claude) PROFILE_README="README_anthropic_models.md" ;;
+esac
+[[ -f "$CONFIG_DIR/README_models.md" ]] && cp "$CONFIG_DIR/README_models.md" "$CONFIG_DIR/README_models.md.bak"
+cp "$DIR/$PROFILE_README" "$CONFIG_DIR/README_models.md"
+
+# Drop per-provider README copies left by older deploys.
+rm -f "$CONFIG_DIR/README_copilot_models.md" \
+  "$CONFIG_DIR/README_anthropic_models.md" \
+  "$CONFIG_DIR/README_opencode_models.md"
+
 command -v jq >/dev/null 2>&1 || {
   echo "Error: jq is required"
   exit 1
