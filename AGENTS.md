@@ -4,6 +4,13 @@ Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-s
 
 **Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
 
+## Skills First
+
+**Check the available skills before starting any task.**
+
+Scan the skill descriptions. If one covers the work, load it before acting - don't improvise
+from memory what a skill already documents. If none match, proceed normally.
+
 ## 1. Think Before Coding
 
 **Don't assume. Don't hide confusion. Surface tradeoffs.**

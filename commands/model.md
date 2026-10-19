@@ -19,8 +19,8 @@ Output format:
 
 ```text
 Model selection:
-- Primary: <model> - <one-line reason tied to the current session request>
-- Fallback: <model> - <one-line reason>
+- Primary: <model> - <one-line reason tied to the current session request> - <price>
+- Fallback: <model> - <one-line reason> - <price>
 ```
 
 If the user passed extra details (`$ARGUMENTS`), use them to refine the selection.
