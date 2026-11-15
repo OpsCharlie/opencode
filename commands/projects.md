@@ -6,11 +6,10 @@ agent: plan
 List every project opencode knows about, showing each project's title and directory (worktree).
 
 Instructions:
-- Read the project list from opencode's local database with `python3` (read-only). The DB is at `$XDG_DATA_HOME/opencode/opencode.db`, defaulting to `~/.local/share/opencode/opencode.db`. Open it read-only via `sqlite3.connect("file:<path>?mode=ro&immutable=1", uri=True)` so a running server is never disturbed.
-- Query the `project` table for `worktree`, `name`, and `vcs`.
-- Compute each project's TITLE the same way the UI does: use `name` if set, otherwise the last path segment of `worktree` (`os.path.basename(worktree.rstrip("/"))`). For the `/` worktree with no name, show `(global)`.
-- `vcs` is `git` or empty; show `-` when empty. Sort by `worktree`.
-- Do NOT use the `sqlite3` CLI (it may be absent) — use Python's built-in `sqlite3` module. Prefer writing a small script to a temp file and running it, rather than a fragile `python3 -c` one-liner.
+- Fetch the project list through the supported OpenCode V2 API: `opencode api get /api/project`. Use the CLI's existing service discovery and authentication; do not open the database.
+- Parse the JSON response as an array of projects. Each project's directory is `canonical`; `name` and `vcs` are optional. Use `canonical` as the directory shown in the worktree column below, not a nonexistent `worktree` field. Do not expand `sandboxes` into extra project rows.
+- Compute each project's TITLE: use `name` if set, otherwise the last path segment of `canonical` (`os.path.basename(canonical.rstrip("/"))`). For `/` with no name, show `(global)`.
+- Show `vcs` when present, or `-` when empty. Sort by `canonical`.
 
 Output format: a plain table, one project per line:
 
@@ -25,8 +24,8 @@ Total: <N> projects
 
 Notes:
 - The TITLE mirrors the web sidebar. When several projects share a basename (e.g. multiple "Zabbix"), the full `worktree` path disambiguates them — that is the point of this command.
-- This lists local projects only (the `project` table). Remote workspaces are not included.
-- If the DB file is missing, say so and suggest the user run opencode at least once.
-- Keep the output concise; do not dump raw rows.
+- This lists projects known to the connected OpenCode service, not a separate inventory of remote workspaces.
+- If the API fails or returns an unexpected shape, report the error concisely; do not fall back to database access. If the array is empty, show `Total: 0 projects`.
+- Keep the output concise; do not dump raw JSON. The total counts the displayed projects after filtering.
 
-If the user passed `$ARGUMENTS`, treat it as a case-insensitive substring filter matching either the TITLE or the `worktree` path, and only show matching projects.
+If the user passed `$ARGUMENTS`, treat it as a case-insensitive substring filter matching either the TITLE or the `canonical` directory path, and only show matching projects.
