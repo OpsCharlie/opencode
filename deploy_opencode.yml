@@ -1,5 +1,8 @@
 ---
 # vim: set ft=yaml.ansible:
+# LEGACY REFERENCE ONLY: __deploy.sh is authoritative for OpenCode V2.
+# This playbook does not deploy the current profiles, agents, commands, or skills.
+# Do not run it against an installation managed by __deploy.sh.
 
 - name: Deploy OpenCode
   hosts: localhost
