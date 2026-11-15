@@ -1,14 +1,14 @@
 # Anthropic Models Overview
 
 This document tracks which Anthropic (first-party Claude API) models are available in the current
-subscription (via `opencode models | grep anthropic`) along with their strengths, pricing, and
+subscription (via `opencode api get /api/model`) along with their strengths, pricing, and
 recommended task mappings.
 
 Last synced: 2026-08-24
 
 ## Overview
 
-- Available models from `opencode models | grep anthropic`:
+- Available models from `opencode api get /api/model`:
   - Frontier: `Claude Fable 5`
   - Opus: `Claude Opus 4.5`, `4.6`, `4.7`, `4.8`, `4.8-fast`, `5`, `5-fast`
   - Sonnet: `Claude Sonnet 4.5`, `4.6`, `5`
@@ -77,7 +77,7 @@ further but is excluded from agent assignments on cost grounds (2x Opus 5).
 | Claude Haiku 4.5          | `anthropic/claude-haiku-4-5`           |    200k |        64k | Fast & lightweight         | Fastest model with near-frontier quality; extended thinking.        | Active. Retire >= 2026-10-15                 |
 | Claude Haiku 4.5 (dated)  | `anthropic/claude-haiku-4-5-20251001`  |    200k |        64k | Fast & lightweight         | Pinned snapshot of Haiku 4.5.                                       | Same model as the alias                      |
 
-Context values above are what the Claude API advertises. `opencode models` may report a smaller
+Context values above are what the Claude API advertises. The V2 model API may report a smaller
 effective window depending on provider config.
 
 ## Quick recommendations by task
@@ -153,7 +153,8 @@ effective window depending on provider config.
 ## Updater prompt
 
 ```text
-Run `opencode models | grep anthropic` to get the current list of available models.
+Run `opencode api get /api/model` and filter its `data` array for enabled chat models
+with `providerID == "anthropic"`. Build exact references as `providerID + "/" + id`.
 
 Fetch the latest Anthropic model pages at these URLs:
 - https://platform.claude.com/docs/en/about-claude/models/overview
@@ -167,17 +168,17 @@ Parse the pages for:
 - deprecation state and tentative retirement dates
 
 Update README_anthropic_models.md using ONLY models that appear in the
-`opencode models | grep anthropic` output.
+`opencode api get /api/model` output.
 Preserve the top-level structure (Overview, Naming notes, Agent quick model map, Models table,
 Quick recommendations, Examples, Availability & billing, Updater prompt).
 Mark deprecated models with the retirement date, and note dated IDs that are snapshots of an alias.
 Keep the `Agent quick model map` YAML selection block in sync with the prose picks.
 
 After updating the README, regenerate models.claude.json from the available model list:
-- Use the exact provider IDs from `opencode models | grep anthropic`
+- Use the exact provider IDs from `opencode api get /api/model`
   (e.g. `anthropic/claude-sonnet-5`, note the dashed version format).
-- Preserve the file structure: `$schema`, `model`, `small_model`, and `agent` keys for `plan`,
-  `build`, `explore`, `implementer`, `code-reviewer`, `spec-reviewer`.
+- Preserve native V2 structure: `$schema`, `model`, `plugins`, and `agents` entries for `title`,
+  `plan`, `build`, `explore`, `implementer`, `code-reviewer`, `spec-reviewer`.
 - Optimal flow within a single vendor: vary by TIER instead of family, since no cross-vendor model
   is available to provide independent blind spots. Mapping:
   - `plan` -> strongest reasoning model (e.g. Claude Opus 5)
@@ -186,7 +187,7 @@ After updating the README, regenerate models.claude.json from the available mode
   - do NOT assign Claude Fable 5 to any agent: at $10/$50 per MTok it is 2x Opus 5, and it is
     excluded on cost grounds until that changes
   - `spec-reviewer` -> strongest reasoning model (e.g. Claude Opus 5)
-  - `explore` and `small_model` -> fast/lightweight (e.g. Claude Haiku 4.5)
+  - `explore` and `title` -> fast/lightweight (e.g. Claude Haiku 4.5)
 
 Fix markdownlint issues in README_anthropic_models.md
 ```

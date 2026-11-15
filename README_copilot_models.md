@@ -116,7 +116,8 @@ Capability-first primary picks, with a lower-cost fallback:
 ## Updater prompt
 
 ```text
-Run `opencode models | grep github-copilot` to get the current list of available models (filtered to the `github-copilot` provider).
+Run `opencode api get /api/model` and filter its `data` array for enabled chat models
+with `providerID == "github-copilot"`. Build exact references as `providerID + "/" + id`.
 
 Fetch the latest GitHub Copilot model pages at these URLs (source of truth for pricing/lifecycle; the models list is cached models.dev data):
 - https://docs.github.com/en/copilot/reference/ai-models/supported-models
@@ -134,13 +135,13 @@ Keep the `Agent quick model map` YAML selection block in sync with the prose pic
 
 After updating the README, regenerate models.copilot.json from the available model list:
 - Use the exact provider IDs from the available `github-copilot` model list (e.g. `github-copilot/claude-sonnet-5`).
-- Preserve the file structure: `$schema`, `model`, `small_model`, and `agent` keys for `plan`, `build`, `explore`, `implementer`, `code-reviewer`, `spec-reviewer`.
+- Preserve native V2 structure: `$schema`, `model`, and `agents` entries for `title`, `plan`, `build`, `explore`, `implementer`, `code-reviewer`, `spec-reviewer`.
 - Optimal flow: use a DIFFERENT model family for `code-reviewer` than `build`/`implementer` to avoid shared blind spots. Mapping:
   - `plan` -> strongest reasoning model
   - `build`/`implementer` -> strong coding model
   - `code-reviewer` -> strong reasoning from a DIFFERENT family than the builder
   - `spec-reviewer` -> strongest reasoning model
-  - `explore` and `small_model` -> fast/lightweight
+  - `explore` and `title` -> fast/lightweight
 
 Fix markdownlint issues in README_copilot_models.md
 ```

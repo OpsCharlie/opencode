@@ -3,7 +3,7 @@
 # OpenRouter Models Overview
 
 This document tracks which OpenRouter models are available to this workspace (via
-`opencode models | grep '^openrouter/'`) along with their strengths, pricing, and recommended task
+`opencode api get /api/model`) along with their strengths, pricing, and recommended task
 mappings.
 
 Last synced: 2026-11-15 (opencode v2.2.7)
@@ -15,7 +15,7 @@ Last synced: 2026-11-15 (opencode v2.2.7)
 - OpenRouter is a **gateway**, not a model vendor. One OpenAI-compatible API fronts many upstream
   providers, and OpenRouter picks the upstream endpoint per request (with automatic failover).
 - The models table below is a **curated subset** (frontier, reasoning, coding, multimodal, fast,
-  research). For the rest of the catalogue use `opencode models | grep '^openrouter/'`, the models
+  research). For the rest of the catalogue use `opencode api get /api/model`, the models
   API (`https://openrouter.ai/api/v1/models`), or models.dev (`.openrouter.models`).
 - **Pricing is pass-through**: OpenRouter adds no markup on inference, but charges a **5.5% fee
   ($0.80 minimum)** when credits are bought (5% for crypto payments).
@@ -52,6 +52,13 @@ Last synced: 2026-11-15 (opencode v2.2.7)
   OpenRouter package so OpenRouter request and reasoning behaviour is preserved.
 
 ## Agent quick model map
+
+Deployment uses `models.openrouter.json`: Sonnet 5.5 for the default/build agent,
+Opus 5.5 for planning/implementation/spec review, GPT-6 Luna for exploration/title,
+and GPT-6.1 Sol for independent code review. These exact catalog IDs were checked
+on 2026-11-15 using OpenCode v2.2.7. This profile includes paid models; it is not
+the free-only `opencode` profile. Fallbacks below are recommendations, not automatic
+failover settings.
 
 Machine-readable selection map for the `/model` command: the first pick is the `primary`, the rest
 are `fallback` options.
@@ -281,9 +288,9 @@ once at least $10 of credits have been purchased.
 ## Updater prompt
 
 ```text
-Run `opencode models | grep '^openrouter/'` to get the current list of models available to this
-workspace. Plain `opencode models` lists every model for the connected providers; filter for the
-`openrouter/` prefix. The list contains both concrete models and rolling `~…-latest` aliases.
+Run `opencode api get /api/model` and filter its `data` array for enabled chat models
+with `providerID == "openrouter"`. Build exact references as `providerID + "/" + id`.
+The list contains both concrete models and rolling `~…-latest` aliases.
 
 Fetch the latest OpenRouter model data at these URLs (source of truth for pricing/lifecycle):
 - https://openrouter.ai/api/v1/models
@@ -304,7 +311,7 @@ Parse the data for:
 - provider routing and failover behaviour
 - data policy tiers (ZDR, Safety Retention, Retention and Training)
 
-Update README_openrouter_models.md using ONLY models that appear in the `opencode models` output.
+Update README_openrouter_models.md using ONLY models that appear in the filtered V2 model API output.
 Keep the top-level structure (Overview, Setup, Agent quick model map, Models table, OpenRouter-native
 routers, Rolling `~latest` aliases, Free models, Quick recommendations, Examples, Availability &
 billing, Updater prompt).
@@ -314,16 +321,17 @@ Overview. Update the "Last synced" date and the "Changes since" bullets each run
 `Agent quick model map` YAML selection block in sync with the prose picks.
 
 After updating the README, regenerate models.openrouter.json from the available model list:
-- Use the exact provider IDs from `opencode models` (e.g. `openrouter/anthropic/claude-sonnet-5.5`).
-- Preserve the file structure: `$schema`, `model`, `small_model`, and `agent` keys for `plan`,
-  `build`, `explore`, `implementer`, `code-reviewer`, `spec-reviewer`.
+- Use the exact provider IDs from the filtered V2 model API (e.g. `openrouter/anthropic/claude-sonnet-5.5`).
+- Preserve native V2 structure: `$schema`, `model`, and `agents` entries for `title`,
+  `plan`, `build`, `explore`, `implementer`, `code-reviewer`, `spec-reviewer`.
 - Optimal flow: use a DIFFERENT model family for `code-reviewer` than `build`/`implementer` to avoid
   shared blind spots. Mapping:
   - `plan` -> strongest reasoning model (e.g. `openrouter/anthropic/claude-opus-5.5`)
-  - `build`/`implementer` -> strong coding model (e.g. `openrouter/anthropic/claude-sonnet-5.5`)
+  - `build` -> general coding model (e.g. `openrouter/anthropic/claude-sonnet-5.5`)
+  - `implementer` -> agentic model (e.g. `openrouter/anthropic/claude-opus-5.5`)
   - `code-reviewer` -> strong reasoning from a DIFFERENT family (e.g. `openrouter/openai/gpt-6.1-sol`)
   - `spec-reviewer` -> strongest reasoning model
-  - `explore` and `small_model` -> fast/lightweight (e.g. `openrouter/openai/gpt-6-luna`)
+  - `explore` and `title` -> fast/lightweight (e.g. `openrouter/openai/gpt-6-luna`)
   - Keep the free lane in mind for budget-conscious setups
 - Only rewrite the file if a model in it has left the available list; otherwise leave it untouched.
 
