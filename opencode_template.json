@@ -1,126 +1,106 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "formatter": true,
-  "lsp": true,
-  "permission": {
-    "atlassian_*": "deny",
-    "bash": {
-      "*": "allow",
-      "rm *": "ask",
-      "rmdir *": "ask",
-      "chmod *": "ask",
-      "chown *": "ask",
-      "mv *": "ask",
-      "dd *": "deny",
-      "mkfs*": "deny",
-      "sudo *": "ask",
-      "*> /dev/sd*": "deny",
-      "*> /dev/vd*": "deny",
-      "*> /dev/xvd*": "deny",
-      "*> /dev/nvme*": "deny",
-      "*> /dev/hd*": "deny",
-      "*> /dev/mmcblk*": "deny",
-      "*> /dev/dm-*": "deny"
-    }
-  },
+  "permissions": [
+    { "action": "atlassian_*", "resource": "*", "effect": "deny" },
+    { "action": "shell", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "rm *", "effect": "ask" },
+    { "action": "shell", "resource": "rmdir *", "effect": "ask" },
+    { "action": "shell", "resource": "chmod *", "effect": "ask" },
+    { "action": "shell", "resource": "chown *", "effect": "ask" },
+    { "action": "shell", "resource": "mv *", "effect": "ask" },
+    { "action": "shell", "resource": "dd *", "effect": "deny" },
+    { "action": "shell", "resource": "mkfs*", "effect": "deny" },
+    { "action": "shell", "resource": "sudo *", "effect": "ask" },
+    { "action": "shell", "resource": "*> /dev/sd*", "effect": "deny" },
+    { "action": "shell", "resource": "*> /dev/vd*", "effect": "deny" },
+    { "action": "shell", "resource": "*> /dev/xvd*", "effect": "deny" },
+    { "action": "shell", "resource": "*> /dev/nvme*", "effect": "deny" },
+    { "action": "shell", "resource": "*> /dev/hd*", "effect": "deny" },
+    { "action": "shell", "resource": "*> /dev/mmcblk*", "effect": "deny" },
+    { "action": "shell", "resource": "*> /dev/dm-*", "effect": "deny" }
+  ],
   "mcp": {
-    "context7": {
-      "type": "remote",
-      "url": "https://mcp.context7.com/mcp"
-    },
-    "atlassian": {
-      "enabled": false,
-      "type": "remote",
-      "url": "https://mcp.atlassian.com/v1/mcp/authv2",
-      "oauth": {}
-    },
-    "zabbix": {
-      "enabled": false,
-      "type": "local",
-      "command": [
-        "podman",
-        "run",
-        "-i",
-        "--rm",
-        "--log-driver=none",
-        "-e", "ZABBIX_MCP_TRANSPORT=stdio",
-        "-e", "ZABBIX_URL",
-        "-e", "ZABBIX_TOKEN",
-        "-e", "VERIFY_SSL",
-        "localhost/zabbix-mcp-server"
-      ],
-      "environment": {
-        "ZABBIX_URL": "{file:HOME/.local/secrets/zabbix_url}",
-        "ZABBIX_TOKEN": "{file:HOME/.local/secrets/zabbix_token}",
-        "VERIFY_SSL": "false"
-      }
-    },
-    "elk": {
-      "enabled": false,
-      "type": "local",
-      "command": [
-        "podman",
-        "run",
-        "-i",
-        "--rm",
-        "--network=host",
-        "--log-driver=none",
-        "-e", "ES_URL",
-        "-e", "ES_API_KEY",
-        "-e", "ES_SSL_SKIP_VERIFY",
-        "docker.elastic.co/mcp/elasticsearch",
-        "stdio"
-      ],
-      "environment": {
-        "ES_URL": "{file:HOME/.local/secrets/elk_url}",
-        "ES_API_KEY": "{file:HOME/.local/secrets/elk_token}",
-        "ES_SSL_SKIP_VERIFY": "true"
-      }
-    },
-    "foreman": {
-      "enabled": false,
-      "type": "local",
-      "command": [
-        "podman",
-        "run",
-        "-i",
-        "--rm",
-        "--log-driver=none",
-        "-e", "FOREMAN_USERNAME",
-        "-e", "FOREMAN_PASSWORD",
-        "-e", "FOREMAN_URL",
-        "quay.io/foreman/foreman-mcp-server:latest",
-        "--transport", "stdio",
-        "--no-verify-ssl"
-      ],
-      "environment": {
-        "FOREMAN_USERNAME": "{file:HOME/.local/secrets/foreman_username}",
-        "FOREMAN_PASSWORD": "{file:HOME/.local/secrets/foreman_token}",
-        "FOREMAN_URL": "{file:HOME/.local/secrets/foreman_url}"
-      }
-    },
-    "fortimanager": {
-      "enabled": false,
-      "type": "local",
-      "command": [
-        "podman",
-        "run",
-        "-i",
-        "--rm",
-        "--log-driver=none",
-        "-e", "FORTIMANAGER_HOST",
-        "-e", "FORTIMANAGER_API_TOKEN",
-        "-e", "FORTIMANAGER_VERIFY_SSL",
-        "-e", "MCP_SERVER_MODE",
-        "-e", "FMG_TOOL_MODE",
-        "ghcr.io/rstierli/fortimanager-mcp:latest"
-      ],
-      "environment": {
-        "FORTIMANAGER_HOST": "{file:HOME/.local/secrets/fortimanager_host}",
-        "FORTIMANAGER_API_TOKEN": "{file:HOME/.local/secrets/fortimanager_token}",
-        "FORTIMANAGER_VERIFY_SSL": "false",
-        "MCP_SERVER_MODE": "stdio",
-        "FMG_TOOL_MODE": "dynamic"
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "atlassian": {
+        "disabled": true,
+        "type": "remote",
+        "url": "https://mcp.atlassian.com/v1/mcp/authv2",
+        "oauth": {}
+      },
+      "zabbix": {
+        "disabled": true,
+        "type": "local",
+        "command": [
+          "podman", "run", "-i", "--rm", "--log-driver=none",
+          "-e", "ZABBIX_MCP_TRANSPORT=stdio",
+          "-e", "ZABBIX_URL",
+          "-e", "ZABBIX_TOKEN",
+          "-e", "VERIFY_SSL",
+          "localhost/zabbix-mcp-server"
+        ],
+        "environment": {
+          "ZABBIX_URL": "{file:HOME/.local/secrets/zabbix_url}",
+          "ZABBIX_TOKEN": "{file:HOME/.local/secrets/zabbix_token}",
+          "VERIFY_SSL": "false"
+        }
+      },
+      "elk": {
+        "disabled": true,
+        "type": "local",
+        "command": [
+          "podman", "run", "-i", "--rm", "--network=host", "--log-driver=none",
+          "-e", "ES_URL",
+          "-e", "ES_API_KEY",
+          "-e", "ES_SSL_SKIP_VERIFY",
+          "docker.elastic.co/mcp/elasticsearch", "stdio"
+        ],
+        "environment": {
+          "ES_URL": "{file:HOME/.local/secrets/elk_url}",
+          "ES_API_KEY": "{file:HOME/.local/secrets/elk_token}",
+          "ES_SSL_SKIP_VERIFY": "true"
+        }
+      },
+      "foreman": {
+        "disabled": true,
+        "type": "local",
+        "command": [
+          "podman", "run", "-i", "--rm", "--log-driver=none",
+          "-e", "FOREMAN_USERNAME",
+          "-e", "FOREMAN_PASSWORD",
+          "-e", "FOREMAN_URL",
+          "quay.io/foreman/foreman-mcp-server:latest",
+          "--transport", "stdio", "--no-verify-ssl"
+        ],
+        "environment": {
+          "FOREMAN_USERNAME": "{file:HOME/.local/secrets/foreman_username}",
+          "FOREMAN_PASSWORD": "{file:HOME/.local/secrets/foreman_token}",
+          "FOREMAN_URL": "{file:HOME/.local/secrets/foreman_url}"
+        }
+      },
+      "fortimanager": {
+        "disabled": true,
+        "type": "local",
+        "command": [
+          "podman", "run", "-i", "--rm", "--log-driver=none",
+          "-e", "FORTIMANAGER_HOST",
+          "-e", "FORTIMANAGER_API_TOKEN",
+          "-e", "FORTIMANAGER_VERIFY_SSL",
+          "-e", "MCP_SERVER_MODE",
+          "-e", "FMG_TOOL_MODE",
+          "ghcr.io/rstierli/fortimanager-mcp:latest"
+        ],
+        "environment": {
+          "FORTIMANAGER_HOST": "{file:HOME/.local/secrets/fortimanager_host}",
+          "FORTIMANAGER_API_TOKEN": "{file:HOME/.local/secrets/fortimanager_token}",
+          "FORTIMANAGER_VERIFY_SSL": "false",
+          "MCP_SERVER_MODE": "stdio",
+          "FMG_TOOL_MODE": "dynamic"
+        }
       }
     }
   }

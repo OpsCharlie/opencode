@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openrouter/anthropic/claude-sonnet-5.5",
+  "agents": {
+    "title": {
+      "model": "openrouter/openai/gpt-6-luna"
+    },
+    "plan": {
+      "model": "openrouter/anthropic/claude-opus-5.5"
+    },
+    "build": {
+      "model": "openrouter/anthropic/claude-sonnet-5.5"
+    },
+    "explore": {
+      "model": "openrouter/openai/gpt-6-luna"
+    },
+    "implementer": {
+      "model": "openrouter/anthropic/claude-opus-5.5"
+    },
+    "code-reviewer": {
+      "model": "openrouter/openai/gpt-6.1-sol"
+    },
+    "spec-reviewer": {
+      "model": "openrouter/anthropic/claude-opus-5.5"
+    }
+  }
+}

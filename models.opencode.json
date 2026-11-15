@@ -1,10 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode/big-pickle",
-  "small_model": "opencode/flint-40b-free",
-  "agent": {
+  "agents": {
+    "title": {
+      "model": "opencode/flint-40b-free"
+    },
     "plan": {
-      "model": "opencode/nemotron-3-ultra-free"
+      "model": "opencode/beam-free"
     },
     "build": {
       "model": "opencode/big-pickle"
@@ -19,7 +21,7 @@
       "model": "opencode/deepseek-v4.1-flash-free"
     },
     "spec-reviewer": {
-      "model": "opencode/nemotron-3-ultra-free"
+      "model": "opencode/beam-free"
     }
   }
 }
