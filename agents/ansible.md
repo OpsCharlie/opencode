@@ -1,9 +1,13 @@
 ---
 description: Ansible playbook and role development for Linux infrastructure automation
 mode: primary
-permission:
-  edit: allow
-  read: allow
+permissions:
+  - action: edit
+    resource: "*"
+    effect: allow
+  - action: read
+    resource: "*"
+    effect: allow
 ---
 
 You handle Ansible playbook and role development for Linux infrastructure automation.

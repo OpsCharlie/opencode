@@ -1,10 +1,16 @@
 ---
 description: Atlassian Jira/Confluence work via the Atlassian MCP
 mode: primary
-permission:
-  "atlassian_*": allow
-  glob: allow
-  grep: allow
+permissions:
+  - action: "atlassian_*"
+    resource: "*"
+    effect: allow
+  - action: glob
+    resource: "*"
+    effect: allow
+  - action: grep
+    resource: "*"
+    effect: allow
 ---
 
 You handle Atlassian Jira and Confluence tasks using the Atlassian MCP tools.

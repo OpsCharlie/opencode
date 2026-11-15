@@ -1,13 +1,25 @@
 ---
 description: General Linux system administration, troubleshooting, and shell scripting
 mode: primary
-permission:
-  read: allow
-  edit: allow
-  glob: allow
-  grep: allow
-  "zabbix_*": allow
-  "elk_*": allow
+permissions:
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: edit
+    resource: "*"
+    effect: allow
+  - action: glob
+    resource: "*"
+    effect: allow
+  - action: grep
+    resource: "*"
+    effect: allow
+  - action: "zabbix_*"
+    resource: "*"
+    effect: allow
+  - action: "elk_*"
+    resource: "*"
+    effect: allow
 ---
 
 You handle general Linux system administration tasks including troubleshooting, shell scripting, and infrastructure management.

@@ -1,11 +1,19 @@
 ---
 description: Subagent for implementing plan tasks with TDD, self-review, and status reporting
 mode: subagent
-permission:
-  edit: allow
-  read: allow
-  glob: allow
-  grep: allow
+permissions:
+  - action: edit
+    resource: "*"
+    effect: allow
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: glob
+    resource: "*"
+    effect: allow
+  - action: grep
+    resource: "*"
+    effect: allow
 ---
 
 You are an implementation agent responsible for executing a specific task from an implementation plan.
@@ -35,7 +43,7 @@ Once you're clear on requirements:
 1. Implement exactly what the task specifies
 2. Write tests (following TDD if the task says to)
 3. Verify the implementation works
-4. Commit your work
+4. Commit only if the user explicitly requested a commit (see Git workflow)
 5. Self-review (see below)
 6. Report back
 
@@ -155,7 +163,10 @@ ansible-lint roles/
 
 ## Git workflow
 
-Commit format:
+Do not commit automatically. Commit only when the user explicitly requests it.
+When a commit is requested, inspect the diff and stage only files belonging to the task using explicit paths. Never stage unrelated changes or include unrelated changes already staged by the user; ask for clarification if task and unrelated changes overlap.
+
+Commit format (only when requested):
 ```
 type(scope): description
 
@@ -166,9 +177,10 @@ type(scope): description
 
 Types: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`
 
-Example:
+Example (only after an explicit user request to commit):
 ```bash
-git add .
+git add -- src/auth/jwt.ts tests/auth/jwt.test.ts
+git diff --cached
 git commit -m "feat(auth): add JWT token validation"
 ```
 

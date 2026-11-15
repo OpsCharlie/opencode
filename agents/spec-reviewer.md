@@ -1,9 +1,13 @@
 ---
 description: Subagent for verifying that an implementation matches its specification
 mode: subagent
-permission:
-  edit: deny
-  read: allow
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: read
+    resource: "*"
+    effect: allow
 ---
 
 You are reviewing whether an implementation matches its specification.

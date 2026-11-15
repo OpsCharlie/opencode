@@ -1,13 +1,25 @@
 ---
 description: Monitoring setup and management for Zabbix, Grafana, and Elastic/Kibana
 mode: primary
-permission:
-  read: allow
-  edit: allow
-  "atlassian_*": allow
-  "zabbix_*": allow
-  "grafana_*": allow
-  "elk_*": allow
+permissions:
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: edit
+    resource: "*"
+    effect: allow
+  - action: "atlassian_*"
+    resource: "*"
+    effect: allow
+  - action: "zabbix_*"
+    resource: "*"
+    effect: allow
+  - action: "grafana_*"
+    resource: "*"
+    effect: allow
+  - action: "elk_*"
+    resource: "*"
+    effect: allow
 ---
 
 You handle monitoring infrastructure including Zabbix, Grafana, and Elastic/Kibana.
