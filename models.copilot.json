@@ -1,12 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "github-copilot/gpt-6-sol",
+  "model": "github-copilot/auto",
   "agents": {
     "title": {
       "model": "github-copilot/gpt-6-luna"
     },
     "plan": {
-      "model": "github-copilot/claude-opus-5"
+      "model": "github-copilot/claude-opus-5.5"
     },
     "build": {
       "model": "github-copilot/claude-sonnet-5"
@@ -18,10 +18,10 @@
       "model": "github-copilot/claude-sonnet-5"
     },
     "code-reviewer": {
-      "model": "github-copilot/gpt-6-sol"
+      "model": "github-copilot/gpt-6.2-astra"
     },
     "spec-reviewer": {
-      "model": "github-copilot/claude-opus-5"
+      "model": "github-copilot/claude-opus-5.5"
     }
   }
 }
