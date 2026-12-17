@@ -1,7 +1,6 @@
 ---
 name: fortimanager
 description: FortiManager content management, firewall policies, device provisioning, CLI scripts, templates, and SD-WAN configuration
-compatibility: opencode
 ---
 
 ## What I do
@@ -88,6 +87,50 @@ list_device_vdoms({"adom": "root", "device": "FGT-01"})
 get_device_interfaces({"adom": "root", "device": "FGT-01"})
 search_devices({"adom": "root", "filters": {"os_ver": "7"}})
 ```
+
+#### VLAN interface configuration
+
+`get_device_interfaces` returns live interface information and may omit VLAN
+interfaces. If it does, and the MCP container is accessible and its use is
+authorized, query the FortiManager device database using the container's
+existing client. The dynamic MCP tools do not expose this generic GET directly.
+Replace `MCP_CONTAINER`, `FGT-01`, and `vlanAdmin2` with the applicable values:
+
+```bash
+podman exec -i MCP_CONTAINER /app/.venv/bin/python - <<'PY'
+import asyncio
+import json
+
+from fortimanager_mcp.api.client import FortiManagerClient
+from fortimanager_mcp.utils.config import Settings
+
+
+async def main():
+    client = FortiManagerClient.from_settings(Settings())
+    await client.connect()
+    try:
+        interface = await client.get(
+            "/pm/config/device/FGT-01/global/system/interface/vlanAdmin2"
+        )
+        print(json.dumps({
+            key: interface.get(key)
+            for key in ("name", "vdom", "ip", "interface", "vlanid")
+        }))
+    finally:
+        await client.disconnect()
+
+
+asyncio.run(main())
+PY
+```
+
+For a list, query `/pm/config/device/FGT-01/global/system/interface` and filter
+locally by name, address, or subnet; print only needed fields, as configuration
+responses can contain encrypted credentials. The returned values are from
+FortiManager's device database, not necessarily the live FortiGate; check
+device sync and database status before assuming they are installed. Respect the
+container's TLS verification settings; do not disable verification to make a
+query succeed.
 
 ### Script Execution
 
