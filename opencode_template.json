@@ -20,11 +20,17 @@
     { "action": "shell", "resource": "*> /dev/mmcblk*", "effect": "deny" },
     { "action": "shell", "resource": "*> /dev/dm-*", "effect": "deny" }
   ],
+  "plugins": ["opencode-skill-creator@0.3.11"],
   "mcp": {
     "servers": {
       "context7": {
         "type": "remote",
         "url": "https://mcp.context7.com/mcp"
+      },
+      "ha": {
+        "disabled": true,
+        "type": "remote",
+        "url": "{file:HOME/.local/secrets/ha_url}"
       },
       "atlassian": {
         "disabled": true,

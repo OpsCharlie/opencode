@@ -1,6 +1,6 @@
 ---
 name: zabbix
-description: Zabbix monitoring setup including templates, items, triggers, and API usage
+description: Create and manage Zabbix templates, items, triggers, discovery rules, macros, and API calls via the Zabbix MCP. Use when the user mentions Zabbix, Zabbix API, or Zabbix monitoring configuration; do not use for generic monitoring, alerting, or unrelated template/item requests.
 compatibility: opencode
 ---
 
@@ -14,7 +14,7 @@ compatibility: opencode
 
 ## When to use me
 
-Use this skill when working with Zabbix monitoring configuration, templates, or API calls. Activate when the user mentions zabbix, monitoring, template, trigger, item, or alert.
+Use this skill when working with Zabbix monitoring configuration, templates, triggers, or API calls. Activate when the user mentions Zabbix or Zabbix API. Do not activate for generic "monitoring", "template", "item", or "alert" requests that are not about Zabbix.
 
 ## Connection test
 
@@ -23,6 +23,10 @@ Use this skill when working with Zabbix monitoring configuration, templates, or 
   "method": "apiinfo.version"
 }
 ```
+
+## Safety
+
+The examples below include write methods (`host.create`, `usermacro.create`, `discoveryrule.create`, `itemprototype.create`, `triggerprototype.create`). Treat them as configuration changes: confirm the exact target, host, and parameters with the user before any create/update/delete call, and never run bulk writes from an unconfirmed request.
 
 ## Patterns
 

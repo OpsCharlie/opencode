@@ -1,16 +1,18 @@
 ---
 name: elk
-description: ELK stack query patterns, index management, and Kibana dashboard configuration
+description: Use this skill to write ES|QL queries for investigating Elasticsearch data. It is designed for querying data streams (logs, metrics, and audits) to perform tasks like data stream discovery, resource metric aggregation, and security event analysis (e.g., host logs, failed logins). Do not use this skill for Kibana dashboard design, Elasticsearch index lifecycle management (ILM), or writing code for the Elasticsearch Python client. This skill is specifically for generating ES|QL queries via the elk MCP, not for general Elasticsearch administration or visualization.
 compatibility: opencode
 ---
 
 ## What I do
 
-- Write Elasticsearch queries (ESQL)
+- Write Elasticsearch ES|QL queries
+- Discover data streams and inspect fields through ES|QL
+- Investigate hosts, security events, error trends, and resource metrics
 
 ## When to use me
 
-Use this skill when working with Elasticsearch, Kibana, or the ELK stack. Activate when the user mentions elastic, kibana, elk, index, query, dashboard, or log analysis.
+Use this skill when working with Elasticsearch, Kibana, or the ELK stack — for example querying data streams, investigating logs/metrics/audits, or analyzing host and security events. Do not use for Grafana dashboards, generic SQL queries, or non-Elasticsearch log tools.
 
 ## Connection test
 
@@ -55,7 +57,7 @@ FROM logs-* | WHERE host.os.type == "windows" AND @timestamp > NOW() - 24 hours 
 ```esql
 FROM metrics-* 
 | WHERE host.name == "HOSTNAME" AND @timestamp > NOW() - 1 hour 
-| STATS avg_cpu = AVG(system.cpu.actual.pct), max_memory = MAX(system.memory.actual.used.pct) BY bucket(@timestamp, 5 minutes) 
+| STATS avg_cpu = AVG(system.cpu.actual.pct), max_memory = MAX(system.memory.actual.used.pct) BY bucket = BUCKET(@timestamp, 5 minutes) 
 | SORT bucket DESC
 ```
 
@@ -77,66 +79,26 @@ FROM logs-*
 | LIMIT 20
 ```
 
-## Patterns
+## Reference only (not available via current MCP)
 
-### Elasticsearch Query DSL
-```json
-// Match with filters
-{
-  "query": {
-    "bool": {
-      "must": [{"match": {"message": "error"}}],
-      "filter": [
-        {"range": {"@timestamp": {"gte": "now-1h"}}},
-        {"term": {"host.name": "webserver01"}}
-      ]
-    }
-  }
-}
+The current `elk` MCP is restricted to ES|QL (`elk_esql`). Do not emit or rely on Elasticsearch Query DSL, Kibana Query Language (KQL), ILM, or index-management operations unless the user has a separate direct Elasticsearch/Kibana client — those tools are forbidden or disallowed by policy in this environment.
 
-// Aggregations
-{
-  "aggs": {
-    "errors_by_host": {
-      "terms": {"field": "host.name", "size": 10},
-      "aggs": {
-        "error_count": {
-          "filter": {"term": {"level": "ERROR"}}
-        }
-      }
-    }
-  }
-}
+## Data stream naming
+
+```
+logs-<dataset>-<namespace>
+metrics-<dataset>-<namespace>
+audits-<dataset>-<namespace>
 ```
 
-### KQL (Kibana Query Language)
-```
-message: "connection refused" and host.name: webserver*
-level: ERROR or level: WARN
-not process.name: nginx
-response >= 500 and @timestamp >= "2024-01-01"
-```
+Examples: `logs-system.syslog-*`, `metrics-system.cpu-*`, `audits-auditd-*`. Use `data_stream.dataset` and `data_stream.type` to filter within these.
 
-### Index lifecycle management
-```
-Hot phase:  ILM rollover at 50GB or 30d
-Warm phase: Move to warm nodes after 7d, force merge
-Cold phase: Move to cold after 30d, searchable snapshot
-Delete:     Delete after 90d
-```
+## Best practices
 
-### Common index patterns
-```
-logs-{service}-{yyyy.MM.dd}
-metrics-{service}-{yyyy.MM.dd}
-audit-{yyyy.MM.dd}
-```
-
-### Best practices
-- Use data streams for time-series data
-- Set appropriate mapping (don't rely on dynamic mapping)
-- Use ILM for index lifecycle management
-- Use KQL in Kibana for user-friendly queries
-- Use Query DSL in scripts/API for precision
-- Create index templates before first data ingestion
-- Set `number_of_replicas` based on cluster size
+- Discover first with the safe query above before targeting a specific dataset
+- Filter on `@timestamp` and keep `LIMIT` bounded on every exploratory query
+- Filter by `host.name`, `host.os.type`, `data_stream.dataset`, and `data_stream.type`
+- `host.name` is null for some datasets (e.g. cloudflare, github)
+- Use `KEEP` to return only needed fields and reduce noise
+- Prefer `audits-*` for audit events; auditd is very high volume
+- Never call `elk_list_indices`, `elk_get_shards`, `elk_get_mappings`, or `elk_search` on this MCP

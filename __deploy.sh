@@ -68,12 +68,18 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 jq -e -s --arg home "$HOME" '
-  if length == 2 and all(.[]; type == "object") then .[0] * .[1]
+  if length == 2 and all(.[]; type == "object") then
+    .[0] as $template | .[1] as $profile
+    | (($template.plugins // []) + ($profile.plugins // [])
+       | reduce .[] as $plugin ([]; if any(.[]; . == $plugin) then . else . + [$plugin] end)) as $plugins
+    | ($template * $profile)
+    | if ($plugins | length) > 0 then .plugins = $plugins else del(.plugins) end
   else error("Expected two configuration objects") end
   | walk(if type == "string" then gsub("HOME/"; $home + "/") else . end)
   | if (.model | type == "string") and (.agents | type == "object")
        and all(.agents[]; type == "object" and (.model == null or (.model | type == "string")))
        and (.permissions | type == "array") and (.mcp.servers | type == "object")
+       and (.plugins == null or (.plugins | type == "array"))
     then . else error("Invalid V2 configuration structure") end
 ' "$DIR/opencode_template.json" "$DIR/models.$PROFILE.json" >"$STAGE/opencode.json"
 jq -e 'type == "object" and (.theme.name | type == "string") and (.keybinds | type == "object")' \

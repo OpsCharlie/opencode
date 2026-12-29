@@ -21,7 +21,7 @@ Use this skill when you have a spec or requirements for a multi-step task and ne
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use subagent-driven-development (recommended) or executing-plans to implement this plan task-by-task.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use executing-plans to implement this plan task-by-task, or delegate independent tasks to the `implementer` subagent and review with the `code-reviewer` subagent.
 
 **Goal:** [One sentence describing what this builds]
 **Architecture:** [2-3 sentences about approach]

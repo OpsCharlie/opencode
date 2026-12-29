@@ -1,6 +1,6 @@
 ---
 name: foreman
-description: Foreman content management, lifecycle environments, and host metadata querying
+description: Query and manage Foreman, Katello, or Red Hat Satellite hosts, content views, lifecycle environments, errata, packages, and host metadata via the Foreman MCP. Use when the user mentions Foreman, Katello, Satellite, errata, content views, lifecycle environments, or host groups.
 compatibility: opencode
 ---
 
@@ -14,9 +14,11 @@ compatibility: opencode
 
 ## When to use me
 
-Use this skill when working with Foreman, Katello, or Red Hat Satellite host metadata, lifecycle environments, or content management. Activate when the user mentions foreman, katello, satellite, errata, packages, or host group.
+Use this skill when working with Foreman, Katello, or Red Hat Satellite host metadata, lifecycle environments, or content management. Activate when the user mentions foreman, katello, satellite, errata, content views, lifecycle environments, or host groups.
 
 ## Connection test
+
+Call `foreman_call_foreman_api_get` with:
 
 ```json
 {
@@ -164,8 +166,8 @@ status = error                     # Hosts with errors
 last_report < "30 days ago"        # Stale hosts
 os = AlmaLinux 8.10                # Filter by OS
 hostgroup = DB                     # Filter by host group
-organization = Sofico              # Filter by organization
-location = SSB                     # Filter by location
+organization = <organization>      # Filter by organization
+location = <location>              # Filter by location
 certname ~ "web*"                  # Wildcard match on cert name
 has_errata = true                  # Hosts with applicable errata
 subscription_status = valid        # Hosts with valid subscription
@@ -190,7 +192,11 @@ Locations:
   - Location_3
 ```
 
-### Best practices
+## Safety
+
+Write operations in this skill (installing errata, publishing content view versions, promoting versions) change managed infrastructure. Confirm the exact host, organization, and version with the user before issuing a write call.
+
+## Best practices
 
 - Use host groups for reusable configurations
 - Use lifecycle environments for promotion pipeline

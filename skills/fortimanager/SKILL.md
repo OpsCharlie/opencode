@@ -1,6 +1,7 @@
 ---
 name: fortimanager
-description: FortiManager content management, firewall policies, device provisioning, CLI scripts, templates, and SD-WAN configuration
+description: Use this skill to query and audit FortiManager firewall policies, ADOMs, devices, objects, CLI scripts, provisioning templates, and SD-WAN configurations. Activate when the user mentions FortiManager, FMG, policy packages, firewall policies, device provisioning, CLI scripts, ADOMs, SD-WAN templates, or FortiGate management.
+compatibility: opencode
 ---
 
 ## What I do
@@ -32,15 +33,15 @@ This MCP uses a read-only API token. Write operations (create, update, delete, l
 
 ## Available tool categories
 
-| Category | Tools | Description |
-|----------|-------|-------------|
-| **system** | 17 | System status, ADOM management, tasks, packages |
-| **device** | 12 | Device management, VDOMs, bulk operations |
-| **policy** | 15 | Firewall policies, packages, installation |
-| **object** | 24 | Addresses, services, groups, object search |
-| **script** | 12 | CLI scripts, execution, logs |
-| **template** | 15 | Provisioning templates, system templates, CLI template groups |
-| **sdwan** | 7 | SD-WAN templates, assignment |
+| Category | Description |
+|----------|-------------|
+| **system** | System status, ADOM management, tasks, packages |
+| **device** | Device management, VDOMs, bulk operations |
+| **policy** | Firewall policies, packages, installation |
+| **object** | Addresses, services, groups, object search |
+| **script** | CLI scripts, execution, logs |
+| **template** | Provisioning templates, system templates, CLI template groups |
+| **sdwan** | SD-WAN templates, assignment |
 
 ## Dynamic mode
 
@@ -91,9 +92,11 @@ search_devices({"adom": "root", "filters": {"os_ver": "7"}})
 #### VLAN interface configuration
 
 `get_device_interfaces` returns live interface information and may omit VLAN
-interfaces. If it does, and the MCP container is accessible and its use is
-authorized, query the FortiManager device database using the container's
-existing client. The dynamic MCP tools do not expose this generic GET directly.
+interfaces. If it does, only use this container fallback when the user explicitly
+asks for the missing data and confirms container access, and only perform GET
+queries; never call create/update/delete endpoints through the client. Use the
+container's existing client to query the FortiManager device database. The
+dynamic MCP tools do not expose this generic GET directly.
 Replace `MCP_CONTAINER`, `FGT-01`, and `vlanAdmin2` with the applicable values:
 
 ```bash

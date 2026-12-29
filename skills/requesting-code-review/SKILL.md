@@ -6,7 +6,7 @@ compatibility: opencode
 
 ## What I do
 
-- Dispatch code-reviewer sub-agent using the Task tool
+- Dispatch the `code-reviewer` subagent using the `subagent` tool
 - Provide precisely crafted context for evaluation
 - Keep reviewer focused on work product, not session history
 - Enable early and frequent reviews
@@ -31,9 +31,9 @@ BASE_SHA=$(git rev-parse HEAD~1)  # or origin/main
 HEAD_SHA=$(git rev-parse HEAD)
 ```
 
-### 2. Dispatch code-reviewer sub-agent
+### 2. Dispatch code-reviewer subagent
 
-Context to include in Task tool prompt:
+Use the `subagent` tool with `agent: "code-reviewer"`. Context to include in the prompt:
 
 ```markdown
 ## Review Request

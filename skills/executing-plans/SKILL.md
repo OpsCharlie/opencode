@@ -21,7 +21,7 @@ Use this skill when you have a written implementation plan and need to execute i
 1. Read plan file
 2. Review critically - identify questions or concerns
 3. If concerns: Raise with partner before starting
-4. If no concerns: Create TodoWrite and proceed
+4. If no concerns: Create a todo list to track tasks and proceed
 
 ### Step 2: Execute Tasks
 For each task:
@@ -32,8 +32,8 @@ For each task:
 
 ### Step 3: Complete Development
 After all tasks complete and verified:
-- Follow finishing-a-development-branch workflow
-- Verify tests, present options, execute choice
+- Verify tests pass, summarize the changes, and present commit/merge options to the user
+- Execute the user's chosen option only after explicit confirmation
 
 ## When to Stop and Ask for Help
 

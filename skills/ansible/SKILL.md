@@ -1,6 +1,6 @@
 ---
 name: ansible
-description: High-quality Ansible playbook and role development with best practices, AI-assisted generation, and Linux infrastructure automation
+description: "Use this skill for Ansible-specific automation: writing or reviewing playbooks, roles, collections, inventories, Molecule test scenarios, and ansible-lint checks. Focus on idempotent tasks, FQCN module names, variable precedence, and multi-OS task design. Do not use for Kubernetes manifests, Terraform, plain shell or Python scripts, or other non-Ansible infrastructure tools."
 compatibility: opencode
 ---
 
@@ -15,7 +15,7 @@ compatibility: opencode
 
 ## When to use me
 
-Activate this skill whenever the user mentions Ansible, playbooks, roles, automation, inventories, CI/CD deployment tasks, or when generating infrastructure-as-code (IaC).
+Activate this skill when the user mentions Ansible, playbooks, roles, inventories, Molecule, ansible-lint, or Ansible automation. Do not activate for generic infrastructure-as-code, CI/CD, or automation requests unless Ansible is in scope.
 
 ## AI Generation Guidelines
 
@@ -98,18 +98,30 @@ roles/role_name/tasks/
 - **Validation:** Code must be compliant with the latest `ansible-lint` rules and ready for `molecule` matrix testing.
 
 ### Variable precedence (Lowest to Highest)
-*Note: This reflects the correct official Ansible precedence order for roles.*
-1. role defaults (`defaults/main.yml`)
-2. inventory group_vars/*
-3. inventory host_vars/*
-4. inventory host/group definitions
-5. play vars
-6. play vars_prompt
-7. play vars_files
-8. role vars (`vars/main.yml`)
-9. block vars
-10. task vars
-11. extra vars (`-e` via CLI - always wins)
+Official order from the [Ansible variable precedence docs](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html#variable-precedence-where-should-you-put-a-variable) (last wins):
+
+1. Command-line values (`-u`, etc. — not variables)
+2. Role defaults (`defaults/main.yml`)
+3. Inventory file or script group vars
+4. Inventory `group_vars/all`
+5. Playbook `group_vars/all`
+6. Inventory `group_vars/*`
+7. Playbook `group_vars/*`
+8. Inventory file or script host vars
+9. Inventory `host_vars/*`
+10. Playbook `host_vars/*`
+11. Host facts and cached `set_facts`
+12. Play vars
+13. Play `vars_prompt`
+14. Play `vars_files`
+15. Role vars (`vars/main.yml`)
+16. Block vars (for tasks in block only)
+17. Task vars (for the task only)
+18. `include_vars`
+19. Registered vars and `set_facts`
+20. Role (and `include_role`) params
+21. Include params
+22. Extra vars (`-e` via CLI — always wins)
 
 ### Common patterns
 
@@ -137,4 +149,11 @@ roles/role_name/tasks/
     dest: /etc/myapp/config.conf
     mode: '0644'
   notify: "restart myapp"
+
+# handlers/main.yml — listens for the topic above
+- name: Restart myapp
+  ansible.builtin.service:
+    name: myapp
+    state: restarted
+  listen: "restart myapp"
 ```

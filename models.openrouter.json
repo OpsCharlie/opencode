@@ -1,27 +1,27 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openrouter/anthropic/claude-sonnet-5.5",
+  "model": "openrouter/openrouter/free",
   "agents": {
     "title": {
-      "model": "openrouter/openai/gpt-6-luna"
+      "model": "openrouter/~deepseek/deepseek-flash-latest"
     },
     "plan": {
-      "model": "openrouter/anthropic/claude-opus-5.5"
+      "model": "openrouter/~deepseek/deepseek-flash-latest"
     },
     "build": {
-      "model": "openrouter/anthropic/claude-sonnet-5.5"
+      "model": "openrouter/~z-ai/glm-flash-latest"
     },
     "explore": {
-      "model": "openrouter/openai/gpt-6-luna"
+      "model": "openrouter/~deepseek/deepseek-flash-latest"
     },
     "implementer": {
-      "model": "openrouter/anthropic/claude-opus-5.5"
+      "model": "openrouter/~z-ai/glm-flash-latest"
     },
     "code-reviewer": {
-      "model": "openrouter/openai/gpt-6.1-sol"
+      "model": "openrouter/qwen/qwen3-coder-next"
     },
     "spec-reviewer": {
-      "model": "openrouter/anthropic/claude-opus-5.5"
+      "model": "openrouter/~deepseek/deepseek-flash-latest"
     }
   }
 }

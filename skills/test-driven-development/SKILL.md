@@ -72,7 +72,7 @@ While traditional unit-testing frameworks (like Jest or pytest) might not always
 ### 2. Ansible Playbooks & Roles
 - **Red:** Run `ansible-lint` on the initial scaffolding. Note any syntax, legacy module, or formatting issues.
 - **Green:** Implement the tasks using FQCN, dict-based fact access (e.g. `ansible_facts['os_family']`), and proper handlers. Run `ansible-lint` until it returns exit code 0.
-- **Refactor:** Reorganize tasks, group similar items under block blocks, clean up defaults, and use handlers/listen-topics while maintaining a 100% clean `ansible-lint` run.
+- **Refactor:** Reorganize tasks, group similar items under blocks, clean up defaults, and use handlers/listen-topics while maintaining a 100% clean `ansible-lint` run.
 
 ## Why Order Matters
 

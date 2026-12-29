@@ -1,6 +1,6 @@
 ---
 name: grafana
-description: Grafana dashboard design, panel configuration, alerting, and datasource management
+description: Design and configure Grafana dashboards, panels, Prometheus/Elasticsearch datasource queries, alert rules, and datasource settings. Use when the user mentions Grafana, Grafana panels or dashboards, PromQL, or Grafana alerting; do not use for Kibana/ELK or Zabbix dashboards.
 compatibility: opencode
 ---
 
@@ -14,11 +14,12 @@ compatibility: opencode
 
 ## When to use me
 
-Use this skill when working with Grafana dashboards, panels, alerts, or datasource configuration. Activate when the user mentions grafana, dashboard, panel, alert, or visualization.
+Use this skill when working with Grafana dashboards, panels, alert rules, or datasource configuration. Activate when the user mentions Grafana, Grafana panels/dashboards, PromQL, or Grafana alert rules. Do not activate for Kibana/ELK, Zabbix, or generic alert/monitoring questions that are not Grafana-specific.
 
 ## Patterns
 
-### Dashboard structure
+### Dashboard structure (conceptual outline)
+This is a conceptual layout, not Grafana provisioning syntax — create dashboards via the Grafana API/UI or provisioning JSON unless you know the exact schema in use.
 ```yaml
 Dashboard:
   Title: Descriptive Name
